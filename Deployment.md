@@ -7,10 +7,10 @@ This project has been integrated with Jenkins for deployment. A couple of creden
 * Branch that code is grabbed from.
 
 ***
-`Capistrano` shares a couple of files between different releases. These files MUST be pre-presented at .<project>/shared/ directory on targeting server.
+`Capistrano` shares a couple of files between different releases. These files MUST be pre-presented at .<project>/shared/ directory on target server.
 * database.yml, database connections
 * staging.key, decrypt ssh connection parameters to `staging` server 
-* production.key, decrypt ssh connection parameters to `production` server
+
 
 
 All deployment commands are already stored in a Jenkins job, like `ark_manager_deploy_dc3001_capistrano`, etc. Jenkins starts the deployment with providing parameters to `Build with Parameters`.
@@ -25,7 +25,13 @@ Capistrano regular deployment (ROLLBACK='NO') includes:
 * restart customized system services
 * restart nginx.service
 
-Most commands are from Capistrano gem. We can write our own tasks though. To make it simple, these tasks are in ./config/deploy.rb. 
+Most commands are from Capistrano gem. For example:
+* `cap staging deploy --trace`
+* `RAILS_ENV=production cap production deploy --dry-run`
+* `cap staging deploy:rollback`
+* `cap staging deploy:rollback ROLLBACK_RELEASE='20230215173309' --trace`
+
+We can write our own tasks though. They will be put at <project>/lib/tasks/ directory. To make it simple, our tasks are in ./config/deploy.rb. 
 
 ---
 Here is a sample of parameters provided to Jenkins:
