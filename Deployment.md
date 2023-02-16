@@ -1,4 +1,4 @@
-# Requirements:
+
 ***
 `Capistrano` is used for simplifying and automate deployment. https://github.com/capistrano/capistrano
 
