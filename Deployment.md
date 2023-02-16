@@ -8,7 +8,7 @@
 
 
 # Steps:
-## On target machine - where project being deployed to:
+## 1, On target machine - where project being deployed to:
  *  create a new user that is only for deployment, copying in the ssh key ( `ssh-keygen -m PEM` from cap server)
 ```
 sudo adduser --disabled-password deployer
@@ -29,7 +29,7 @@ source ~/.rvm/bin/rvm
 ```
 
 
-## On Capistrano server - where cap commands sent from.
+## 2, On Capistrano server - where cap commands sent from.
 
  * add gems to Gemfile
 ```
@@ -48,7 +48,7 @@ gem install bundler:2.3.26
 bundle install
 cap install
 ```
-* Update deployment file: `Capfile`, `config/deploy.rb`, `config/deploy/staging.rb`
+* 3, Update deployment file: `Capfile`, `config/deploy.rb`, `config/deploy/staging.rb`
 ```
 RAISL_ENV=staging cap staging install --trace
 ```
@@ -58,7 +58,7 @@ RAISL_ENV=staging cap staging deploy:check --trace
 ```
 
 
-## On target machine:
+## 4, On target machine:
   * In `shared` directory, move in shared files, like:
   ```
  'config/database.yml', 
@@ -67,7 +67,7 @@ RAISL_ENV=staging cap staging deploy:check --trace
   ```
 
 
-## On Capistrano server:
+## 5, On Capistrano server:
 
 * Create customized tasks, store it at `<project>/lib/tasks/`, Capistrano can load them.
 > Here keep it simple, those tasks are stored in `config/deploy.rb`
@@ -103,7 +103,7 @@ RAISL_ENV=staging cap staging deploy:check --trace
  }
 ``` 
 
-## On target machine:
+## 6, On target machine:
 * Although `puma` is installed with "bundle install", its wrapper needs to be running as following:
 ```
 ## /etc/systemd/system/bpldc_puma.service
