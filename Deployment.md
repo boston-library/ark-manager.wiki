@@ -2,9 +2,9 @@
 ***
 `Capistrano` is used for simplifying and automate deployment. https://github.com/capistrano/capistrano
 
-This project has been integrated with Jenkins for deployment. A couple of credentials have been embedded to Jenkins `Password Parameter`. They are passed down to Capistrano. Capistrano then picks them up. 
+This project has been integrated with Jenkins for deployment. A couple of credentials have been embedded to Jenkins `Password Parameter`. They are then passed down and picked up by Capistrano. 
 * SSH key, credentials, SSH user, etc.
-* Branch that code grabs from.
+* Branch that code is grabbed from.
 
 ***
 `Capistrano` shares a couple of files between different releases. These files MUST be pre-presented at .<project>/shared/ directory on targeting server.
@@ -13,7 +13,7 @@ This project has been integrated with Jenkins for deployment. A couple of creden
 * production.key, decrypt ssh connection parameters to `production` server
 
 
-All deployment commands are stored in a Jenkins job, like `ark_manager_deploy_dc3001_capistrano`, etc. Jenkins starts the deployment with manually providing parameters to `Build with Parameters`.
+All deployment commands are already stored in a Jenkins job, like `ark_manager_deploy_dc3001_capistrano`, etc. Jenkins starts the deployment with providing parameters to `Build with Parameters`.
 
 
 ***
@@ -25,10 +25,10 @@ Capistrano regular deployment (ROLLBACK='NO') includes:
 * restart customized system services
 * restart nginx.service
 
-Most commands are from Capistrano. We can write our own tasks. To make it simple, these tasks are in ./config/deploy.rb. 
+Most commands are from Capistrano gem. We can write our own tasks though. To make it simple, these tasks are in ./config/deploy.rb. 
 
 ---
-Here is a sample of parameters:
+Here is a sample of parameters provided to Jenkins:
 * STAGE_NAME: staging
 * BRANCH_NAME: master
 * DEPLOY_USER: (password protected)
